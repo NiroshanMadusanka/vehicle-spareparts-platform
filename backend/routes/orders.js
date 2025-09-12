@@ -1,5 +1,6 @@
 const express = require("express");
 const Order = require("../models/Order");
+const User = require("../models/User");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
@@ -10,6 +11,22 @@ router.get("/", auth, async (req, res) => {
     const orders = await Order.find({ user: req.user.id }).populate(
       "products.product"
     );
+    res.json(orders);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// Get all orders (admin only)
+router.get("/all", auth, async (req, res) => {
+  try {
+    const currentUser = await User.findById(req.user.id);
+    if (currentUser.role !== "admin")
+      return res.status(403).json({ message: "Access denied" });
+
+    const orders = await Order.find()
+      .populate("products.product")
+      .populate("user", "name email");
     res.json(orders);
   } catch (err) {
     res.status(500).json({ message: err.message });

@@ -1,20 +1,21 @@
-# Landing Page Implementation
+# Admin Dashboard CRUD Implementation TODO
 
-- [x] Update Header.js with SpareZone theme and logo
-- [x] Create SearchBar component with keyword, categories, price range, vehicle model
-- [x] Update Home.js with About Us section
-- [x] Update Home.js with Sample Product Categories section
-- [x] Update Home.js with Footer
-- [x] Add basic styling for the landing page
+## Backend Updates
 
-# Component Separation
+- [x] Add GET /all route in backend/routes/orders.js for admin to retrieve all orders
 
-- [x] Create Footer component
-- [x] Update Home.js to use Footer component instead of inline
-- [x] Add Footer to App.js for all pages
+## Frontend Pages Creation
 
-# Product Recommendation
+- [x] Create AdminProducts.js: Page with product list, add/edit/delete forms, API calls to backend
+- [x] Create AdminUsers.js: Page with user list, edit/delete forms (no add), API calls to backend
+- [ ] Create AdminOrders.js: Page with all orders list, update status form, API calls to backend
 
-- [x] Update Product model to add tags field
-- [x] Add recommendations endpoint in products.js
-- [x] Update ProductDetail.js to fetch and display recommendations
+## Frontend Updates
+
+- [x] Update AdminDashboard.js: Add React Router Link components to navigate to the new pages
+- [x] Update App.js: Add routes for /admin/products, /admin/users, /admin/orders
+
+## Testing
+
+- [ ] Test the CRUD operations on the new admin pages
+- [ ] Ensure admin authentication is enforced on frontend if needed
